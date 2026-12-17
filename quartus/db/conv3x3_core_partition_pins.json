@@ -1,0 +1,721 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "busy",
+					"strict" : false
+				},
+				{
+					"name" : "done",
+					"strict" : false
+				},
+				{
+					"name" : "result[0]",
+					"strict" : false
+				},
+				{
+					"name" : "result[1]",
+					"strict" : false
+				},
+				{
+					"name" : "result[2]",
+					"strict" : false
+				},
+				{
+					"name" : "result[3]",
+					"strict" : false
+				},
+				{
+					"name" : "result[4]",
+					"strict" : false
+				},
+				{
+					"name" : "result[5]",
+					"strict" : false
+				},
+				{
+					"name" : "result[6]",
+					"strict" : false
+				},
+				{
+					"name" : "result[7]",
+					"strict" : false
+				},
+				{
+					"name" : "rst_n",
+					"strict" : false
+				},
+				{
+					"name" : "start",
+					"strict" : false
+				},
+				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
+					"name" : "shamt[1]",
+					"strict" : false
+				},
+				{
+					"name" : "shamt[0]",
+					"strict" : false
+				},
+				{
+					"name" : "shamt[2]",
+					"strict" : false
+				},
+				{
+					"name" : "shamt[3]",
+					"strict" : false
+				},
+				{
+					"name" : "shamt[4]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[15]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[12]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[14]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[13]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[8]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[10]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[9]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[11]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[0]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[2]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[1]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[3]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[4]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[6]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[5]",
+					"strict" : false
+				},
+				{
+					"name" : "bias[7]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[64]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[0]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[8]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[16]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[24]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[32]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[40]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[48]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[56]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[65]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[1]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[9]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[17]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[25]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[33]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[41]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[49]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[57]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[66]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[2]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[10]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[18]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[26]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[34]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[42]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[50]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[58]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[67]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[3]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[11]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[19]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[27]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[35]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[43]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[51]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[59]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[68]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[4]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[12]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[20]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[28]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[36]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[44]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[52]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[60]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[69]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[5]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[13]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[21]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[29]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[37]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[45]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[53]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[61]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[70]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[6]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[14]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[22]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[30]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[38]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[46]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[54]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[62]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[71]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[7]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[15]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[23]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[31]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[39]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[47]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[55]",
+					"strict" : false
+				},
+				{
+					"name" : "weights[63]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[64]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[0]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[8]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[16]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[24]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[32]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[40]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[48]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[56]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[65]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[1]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[9]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[17]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[25]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[33]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[41]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[49]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[57]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[66]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[2]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[10]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[18]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[26]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[34]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[42]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[50]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[58]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[67]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[3]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[11]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[19]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[27]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[35]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[43]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[51]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[59]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[68]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[4]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[12]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[20]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[28]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[36]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[44]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[52]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[60]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[69]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[5]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[13]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[21]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[29]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[37]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[45]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[53]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[61]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[70]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[6]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[14]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[22]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[30]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[38]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[46]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[54]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[62]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[71]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[7]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[15]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[23]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[31]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[39]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[47]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[55]",
+					"strict" : false
+				},
+				{
+					"name" : "pixels[63]",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

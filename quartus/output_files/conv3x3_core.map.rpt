@@ -1,0 +1,537 @@
+Analysis & Synthesis report for conv3x3_core
+Thu Dec 17 20:32:13 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. State Machine - |conv3x3_core|state
+ 10. Registers Removed During Synthesis
+ 11. General Register Statistics
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Post-Synthesis Netlist Statistics for Top Partition
+ 14. Elapsed Time Per Partition
+ 15. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Thu Dec 17 20:32:13 2026           ;
+; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                   ; conv3x3_core                                    ;
+; Top-level Entity Name           ; conv3x3_core                                    ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 54                                              ;
+; Total pins                      ; 1                                               ;
+; Total virtual pins              ; 177                                             ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 1                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSEMA5F31C6       ;                    ;
+; Top-level entity name                                                           ; conv3x3_core       ; conv3x3_core       ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation                             ; All                ;                    ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 12          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-12        ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                            ;
++----------------------------------+-----------------+------------------------+-----------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                              ; Library ;
++----------------------------------+-----------------+------------------------+-----------------------------------------------------------+---------+
+; ../rtl/conv3x3_core.v            ; yes             ; User Verilog HDL File  ; C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v ;         ;
++----------------------------------+-----------------+------------------------+-----------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimate of Logic utilization (ALMs needed) ; 201       ;
+;                                             ;           ;
+; Combinational ALUT usage for logic          ; 141       ;
+;     -- 7 input functions                    ; 1         ;
+;     -- 6 input functions                    ; 81        ;
+;     -- 5 input functions                    ; 13        ;
+;     -- 4 input functions                    ; 10        ;
+;     -- <=3 input functions                  ; 36        ;
+;                                             ;           ;
+; Dedicated logic registers                   ; 54        ;
+;                                             ;           ;
+; Virtual pins                                ; 177       ;
+; I/O pins                                    ; 1         ;
+;                                             ;           ;
+; Total DSP Blocks                            ; 1         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 54        ;
+; Total fan-out                               ; 954       ;
+; Average fan-out                             ; 2.54      ;
++---------------------------------------------+-----------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                     ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------+--------------+--------------+
+; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name ; Entity Name  ; Library Name ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------+--------------+--------------+
+; |conv3x3_core              ; 141 (141)           ; 54 (54)                   ; 0                 ; 1          ; 1    ; 177          ; |conv3x3_core       ; conv3x3_core ; work         ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------+--------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary    ;
++-----------------------------------+-------------+
+; Statistic                         ; Number Used ;
++-----------------------------------+-------------+
+; Independent 9x9                   ; 1           ;
+; Total number of DSP blocks        ; 1           ;
+;                                   ;             ;
+; Fixed Point Mixed Sign Multiplier ; 1           ;
++-----------------------------------+-------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------+
+; State Machine - |conv3x3_core|state                                                       ;
++---------------+---------------+---------------+-------------+--------------+--------------+
+; Name          ; state.S_SCALE ; state.S_FLUSH ; state.S_MAC ; state.S_IDLE ; state.S_DONE ;
++---------------+---------------+---------------+-------------+--------------+--------------+
+; state.S_IDLE  ; 0             ; 0             ; 0           ; 0            ; 0            ;
+; state.S_MAC   ; 0             ; 0             ; 1           ; 1            ; 0            ;
+; state.S_FLUSH ; 0             ; 1             ; 0           ; 1            ; 0            ;
+; state.S_SCALE ; 1             ; 0             ; 0           ; 1            ; 0            ;
+; state.S_DONE  ; 0             ; 0             ; 0           ; 1            ; 1            ;
++---------------+---------------+---------------+-------------+--------------+--------------+
+
+
++----------------------------------------------------------------+
+; Registers Removed During Synthesis                             ;
++---------------------------------------+------------------------+
+; Register name                         ; Reason for Removal     ;
++---------------------------------------+------------------------+
+; prod_q[17..19]                        ; Merged with prod_q[16] ;
+; state~2                               ; Lost fanout            ;
+; state~3                               ; Lost fanout            ;
+; Total Number of Removed Registers = 5 ;                        ;
++---------------------------------------+------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 54    ;
+; Number of registers using Synchronous Clear  ; 39    ;
+; Number of registers using Synchronous Load   ; 20    ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 44    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------+
+; 5:1                ; 17 bits   ; 51 LEs        ; 0 LEs                ; 51 LEs                 ; Yes        ; |conv3x3_core|prod_q[7]      ;
+; 6:1                ; 20 bits   ; 80 LEs        ; 0 LEs                ; 80 LEs                 ; Yes        ; |conv3x3_core|acc[10]        ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |conv3x3_core|idx[2]         ;
+; 9:1                ; 3 bits    ; 18 LEs        ; 15 LEs               ; 3 LEs                  ; Yes        ; |conv3x3_core|result[4]~reg0 ;
+; 12:1               ; 4 bits    ; 32 LEs        ; 28 LEs               ; 4 LEs                  ; Yes        ; |conv3x3_core|result[0]~reg0 ;
+; 4:1                ; 13 bits   ; 26 LEs        ; 26 LEs               ; 0 LEs                  ; No         ; |conv3x3_core|ShiftRight0    ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; No         ; |conv3x3_core|ShiftRight0    ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; No         ; |conv3x3_core|ShiftRight0    ;
+; 16:1               ; 16 bits   ; 160 LEs       ; 128 LEs              ; 32 LEs                 ; No         ; |conv3x3_core|Mux15          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 54                          ;
+;     ENA               ; 7                           ;
+;     ENA SCLR          ; 17                          ;
+;     ENA SCLR SLD      ; 20                          ;
+;     SCLR              ; 2                           ;
+;     plain             ; 8                           ;
+; arriav_lcell_comb     ; 141                         ;
+;     arith             ; 20                          ;
+;         2 data inputs ; 20                          ;
+;     extend            ; 1                           ;
+;         7 data inputs ; 1                           ;
+;     normal            ; 120                         ;
+;         2 data inputs ; 9                           ;
+;         3 data inputs ; 7                           ;
+;         4 data inputs ; 10                          ;
+;         5 data inputs ; 13                          ;
+;         6 data inputs ; 81                          ;
+; arriav_mac            ; 1                           ;
+; boundary_port         ; 178                         ;
+;                       ;                             ;
+; Max LUT depth         ; 5.00                        ;
+; Average LUT depth     ; 2.21                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Thu Dec 17 20:31:59 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off conv3x3_core -c conv3x3_core
+Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file /users/bagus/documents/tubes_conv3x3/rtl/conv3x3_core.v
+    Info (12023): Found entity 1: conv3x3_core File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 1
+Info (12127): Elaborating entity "conv3x3_core" for the top level hierarchy
+Info (10264): Verilog HDL Case Statement information at conv3x3_core.v(55): all case item expressions in this case statement are onehot File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 55
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 2 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (15717): Design contains 177 virtual pins; timing numbers associated with paths containing virtual pins are estimates
+    Info (15719): Pin "busy" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 9
+    Info (15719): Pin "done" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 10
+    Info (15719): Pin "result[0]" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 48
+    Info (15719): Pin "result[1]" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 48
+    Info (15719): Pin "result[2]" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 48
+    Info (15719): Pin "result[3]" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 48
+    Info (15719): Pin "result[4]" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 48
+    Info (15719): Pin "result[5]" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 48
+    Info (15719): Pin "result[6]" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 48
+    Info (15719): Pin "result[7]" is virtual output pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 48
+    Info (15718): Pin "rst_n" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 3
+    Info (15718): Pin "start" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 4
+    Info (15718): Pin "shamt[1]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 8
+    Info (15718): Pin "shamt[0]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 8
+    Info (15718): Pin "shamt[2]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 8
+    Info (15718): Pin "shamt[3]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 8
+    Info (15718): Pin "shamt[4]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 8
+    Info (15718): Pin "bias[15]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[12]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[14]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[13]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[8]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[10]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[9]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[11]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[0]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[2]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[1]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[3]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[4]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[6]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[5]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "bias[7]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 7
+    Info (15718): Pin "weights[64]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[0]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[8]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[16]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[24]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[32]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[40]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[48]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[56]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[65]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[1]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[9]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[17]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[25]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[33]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[41]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[49]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[57]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[66]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[2]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[10]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[18]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[26]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[34]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[42]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[50]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[58]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[67]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[3]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[11]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[19]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[27]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[35]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[43]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[51]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[59]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[68]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[4]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[12]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[20]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[28]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[36]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[44]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[52]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[60]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[69]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[5]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[13]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[21]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[29]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[37]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[45]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[53]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[61]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[70]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[6]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[14]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[22]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[30]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[38]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[46]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[54]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[62]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[71]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[7]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[15]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[23]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[31]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[39]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[47]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[55]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "weights[63]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 6
+    Info (15718): Pin "pixels[64]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[0]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[8]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[16]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[24]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[32]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[40]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[48]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[56]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[65]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[1]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[9]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[17]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[25]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[33]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[41]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[49]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[57]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[66]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[2]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[10]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[18]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[26]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[34]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[42]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[50]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[58]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[67]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[3]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[11]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[19]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[27]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[35]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[43]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[51]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[59]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[68]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[4]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[12]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[20]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[28]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[36]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[44]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[52]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[60]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[69]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[5]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[13]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[21]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[29]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[37]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[45]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[53]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[61]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[70]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[6]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[14]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[22]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[30]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[38]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[46]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[54]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[62]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[71]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[7]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[15]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[23]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[31]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[39]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[47]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[55]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+    Info (15718): Pin "pixels[63]" is virtual input pin File: C:/Users/Bagus/Documents/tubes_conv3x3/rtl/conv3x3_core.v Line: 5
+Info (21057): Implemented 337 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 1 input pins
+    Info (21059): Implemented 0 output pins
+    Info (21061): Implemented 335 logic cells
+    Info (21062): Implemented 1 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4923 megabytes
+    Info: Processing ended: Thu Dec 17 20:32:13 2026
+    Info: Elapsed time: 00:00:14
+    Info: Total CPU time (on all processors): 00:00:15
+
+
